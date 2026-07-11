@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgroExpert - Aplikasi Sistem Pakar Diagnosis Penyakit Tanaman Padi dengan metode Forward Chaining.">
+    <title>AgroExpert - Sistem Pakar Padi</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" fill="#10b981"/>
+                </svg>
+                <h1>Agro<span>Expert</span></h1>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main" id="main-content">
+            
+            <!-- SECTION 1: LANDING PAGE -->
+            <section id="landing-page" class="view-section active-section">
+                <div class="hero">
+                    <div class="hero-content">
+                        <span class="badge">Sistem Pakar Forward Chaining</span>
+                        <h2>Diagnosis Penyakit Padi Anda dengan Cerdas</h2>
+                        <p>AgroExpert membantu Anda mengidentifikasi penyakit pada tanaman padi berdasarkan gejala fisik secara instan. Solusi cerdas untuk panen yang lebih sehat.</p>
+                        <button id="btn-start" class="btn btn-primary btn-large">
+                            Mulai Diagnosis
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="Assets/padi.png" alt="Sistem Pakar Padi" class="hero-img-element" />
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: CONSULTATION FORM -->
+            <section id="consultation-page" class="view-section">
+                <div class="section-header">
+                    <h2>Observasi Gejala</h2>
+                    <p>Pilih gejala yang sesuai dengan kondisi tanaman padi Anda saat ini.</p>
+                </div>
+                
+                <div class="glass-panel consultation-wizard">
+                    <div class="progress-container">
+                        <div class="progress-text" id="progress-text">Pertanyaan 1 dari 12</div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar-fill" id="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-content" id="wizard-container">
+                        <!-- Question will be injected here via JS -->
+                    </div>
+
+                    <div class="form-actions flex-between" style="justify-content: space-between;">
+                        <button type="button" id="btn-prev-question" class="btn btn-secondary">Kembali</button>
+                        <!-- Submit button that only appears at the end -->
+                        <button type="button" id="btn-finish-diagnosis" class="btn btn-primary" style="display: none;">Lihat Hasil Diagnosis</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: RESULT PAGE -->
+            <section id="result-page" class="view-section">
+                <div class="result-container">
+                    <div class="result-header">
+                        <div class="icon-success">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        </div>
+                        <h2>Hasil Diagnosis</h2>
+                        <p>Berdasarkan gejala yang Anda pilih, berikut adalah hasilnya.</p>
+                    </div>
+                    
+                    <div class="result-body">
+                        <div class="result-card glass-panel">
+                            <h3>Fakta Gejala:</h3>
+                            <ul id="selected-symptoms-list" class="symptoms-list">
+                                <!-- Selected symptoms will be injected here -->
+                            </ul>
+                        </div>
+
+                        <div class="result-card glass-panel highlight">
+                            <h3>Diagnosis Penyakit:</h3>
+                            <h4 id="diagnosis-name" class="diagnosis-title">Menghitung...</h4>
+                        </div>
+
+                        <div class="result-card glass-panel">
+                            <h3>Solusi Penanganan:</h3>
+                            <p id="diagnosis-solution" class="solution-text">Menghitung...</p>
+                        </div>
+                    </div>
+
+                    <div class="form-actions center">
+                        <button id="btn-restart" class="btn btn-primary btn-large">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"></path><path d="M21 12A9 9 0 0 0 6 5.3L3 8"></path><path d="M21 22v-6h-6"></path><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"></path></svg>
+                            Diagnosis Ulang
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="app-footer">
+            <p>&copy; 2026 AgroExpert. Dibuat untuk keperluan diagnosis dan edukasi.</p>
+        </footer>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
